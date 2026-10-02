@@ -20,6 +20,8 @@ build/
 
 # IDE and editor files
 .vscode/
+!.vscode/
+!.vscode/tasks.json
 .idea/
 *.swp
 *.swo
@@ -76,3 +78,5 @@ my-design-docs/
 
 # Code Agent
 .claude/
+
+megalinter-reports/

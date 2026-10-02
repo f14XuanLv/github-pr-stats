@@ -1,0 +1,19 @@
+# MegaLinter configuration
+# https://megalinter.io/latest/configuration/
+
+# Keep local runs focused on actionable checks for this repository.
+DISABLE_LINTERS:
+  - REPOSITORY_GIT_DIFF
+  - REPOSITORY_GRYPE
+  - SPELL_LYCHEE
+  - TYPESCRIPT_STANDARD
+
+# ── Copy-paste detection ──────────────────────────────────────────────────────
+# Allow up to 5% duplication (pre-existing clones in src/ and api/).
+COPYPASTE_JSCPD_ARGUMENTS: "--threshold 5"
+
+# ── Vulnerability scanners ────────────────────────────────────────────────────
+# Only fail on CRITICAL CVEs; HIGH/MEDIUM/LOW are reported via SARIF but do not
+# block CI — Dependabot handles patching those separately.
+REPOSITORY_GRYPE_ARGUMENTS: "--fail-on critical"
+REPOSITORY_TRIVY_ARGUMENTS: "--severity CRITICAL"
